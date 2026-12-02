@@ -1,0 +1,80 @@
+diff --git a/pyproject.toml b/pyproject.toml
+index 0f704ee..db20917 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -22,7 +22,7 @@ dependencies = [
+ ]
+ 
+ [tool.hatch.build.targets.wheel]
+-packages = ["Alignment", "."]
++packages = ["src/starvep_eeg_functions"]
+ 
+ [tool.pytest.ini_options]
+ markers = [
+diff --git a/Alignments/__init__.py b/src/starvep_eeg_functions/Alignments/__init__.py
+similarity index 100%
+rename from Alignments/__init__.py
+rename to src/starvep_eeg_functions/Alignments/__init__.py
+diff --git a/Alignments/aligner.py b/src/starvep_eeg_functions/Alignments/aligner.py
+similarity index 100%
+rename from Alignments/aligner.py
+rename to src/starvep_eeg_functions/Alignments/aligner.py
+diff --git a/Alignments/chordal.py b/src/starvep_eeg_functions/Alignments/chordal.py
+similarity index 100%
+rename from Alignments/chordal.py
+rename to src/starvep_eeg_functions/Alignments/chordal.py
+diff --git a/Alignments/covariance.py b/src/starvep_eeg_functions/Alignments/covariance.py
+similarity index 100%
+rename from Alignments/covariance.py
+rename to src/starvep_eeg_functions/Alignments/covariance.py
+diff --git a/Alignments/euclidean.py b/src/starvep_eeg_functions/Alignments/euclidean.py
+similarity index 100%
+rename from Alignments/euclidean.py
+rename to src/starvep_eeg_functions/Alignments/euclidean.py
+diff --git a/Alignments/geodesic.py b/src/starvep_eeg_functions/Alignments/geodesic.py
+similarity index 100%
+rename from Alignments/geodesic.py
+rename to src/starvep_eeg_functions/Alignments/geodesic.py
+diff --git a/Alignments/kullback.py b/src/starvep_eeg_functions/Alignments/kullback.py
+similarity index 100%
+rename from Alignments/kullback.py
+rename to src/starvep_eeg_functions/Alignments/kullback.py
+diff --git a/Alignments/one_class_alignment.py b/src/starvep_eeg_functions/Alignments/one_class_alignment.py
+similarity index 100%
+rename from Alignments/one_class_alignment.py
+rename to src/starvep_eeg_functions/Alignments/one_class_alignment.py
+diff --git a/Alignments/riemannian.py b/src/starvep_eeg_functions/Alignments/riemannian.py
+similarity index 100%
+rename from Alignments/riemannian.py
+rename to src/starvep_eeg_functions/Alignments/riemannian.py
+diff --git a/Alignments/transform.py b/src/starvep_eeg_functions/Alignments/transform.py
+similarity index 100%
+rename from Alignments/transform.py
+rename to src/starvep_eeg_functions/Alignments/transform.py
+diff --git a/STLDataLoader.py b/src/starvep_eeg_functions/STLDataLoader.py
+similarity index 100%
+rename from STLDataLoader.py
+rename to src/starvep_eeg_functions/STLDataLoader.py
+diff --git a/src/starvep_eeg_functions/__init__.py b/src/starvep_eeg_functions/__init__.py
+new file mode 100644
+index 0000000..942b210
+--- /dev/null
++++ b/src/starvep_eeg_functions/__init__.py
+@@ -0,0 +1 @@
++"""Functions to load, preprocess and use StarVEP EEG data."""
+diff --git a/utils.py b/src/starvep_eeg_functions/utils.py
+similarity index 96%
+rename from utils.py
+rename to src/starvep_eeg_functions/utils.py
+index d09c857..e2938a5 100644
+--- a/utils.py
++++ b/src/starvep_eeg_functions/utils.py
+@@ -5,7 +5,7 @@ from collections import OrderedDict
+ 
+ import mne
+ import numpy as np
+-from Alignments.riemannian import compute_riemannian_alignment
++from .Alignments.riemannian import compute_riemannian_alignment
+ from imblearn.under_sampling import RandomUnderSampler
+ from pyriemann.estimation import XdawnCovariances
+ 

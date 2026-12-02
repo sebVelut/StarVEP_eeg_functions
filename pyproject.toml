@@ -22,7 +22,7 @@ dependencies = [
 ]
 
 [tool.hatch.build.targets.wheel]
-packages = ["Alignment", "."]
+packages = ["src/starvep_eeg_functions"]
 
 [tool.pytest.ini_options]
 markers = [
